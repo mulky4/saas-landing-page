@@ -1,12 +1,12 @@
 'use client';
 
-import { motion, useAnimate } from "framer-motion";
+import { motion, useAnimate, AnimationPlaybackControls } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export default function CallToAction() {
     const [isHovered, setIsHovered] = useState(false);
     const [scope, animate] = useAnimate();
-    const animation = useRef<any>(null);
+    const animation = useRef<AnimationPlaybackControls | null>(null);
     
     // State melacak posisi kursor
     const [mouseX, setMouseX] = useState(0);

@@ -2,11 +2,8 @@
 
 import Tag from "@/components/Tag";
 import Image from "next/image";
-import { motion, useAnimate } from "framer-motion";
+import { motion, useAnimate, AnimationPlaybackControls } from "framer-motion";
 import { useEffect, useRef, useState, Fragment } from "react";
-import { twMerge } from "tailwind-merge";
-
-// Import gambar SVG
 import figmaIcon from "@/assets/images/figma-logo.svg";
 import notionIcon from "@/assets/images/notion-logo.svg";
 import slackIcon from "@/assets/images/slack-logo.svg";
@@ -23,7 +20,7 @@ const integrations = [
     { name: "GitHub", icon: githubIcon, description: "GitHub is the leading platform for code collaboration." },
 ];
 
-// Kita buat komponen pembantu khusus untuk setiap Kolom (kiri dan kanan)
+// Komponen pembantu khusus untuk setiap Kolom (kiri dan kanan)
 export type IntegrationType = typeof integrations;
 
 const IntegrationColumn = ({
@@ -37,7 +34,7 @@ const IntegrationColumn = ({
 }) => {
     const [scope, animate] = useAnimate();
     const [isHovered, setIsHovered] = useState(false);
-    const animation = useRef<any>(null);
+    const animation = useRef<AnimationPlaybackControls | null>(null);
 
     useEffect(() => {
         // Logika animasi: Jika reverse (kolom kanan), mulai dari -50% ke 0%. Jika normal (kolom kiri), 0% ke -50%
@@ -107,7 +104,7 @@ export default function Integrations() {
                         {/* Kolom 1 (Kiri): Sliding ke Atas */}
                         <IntegrationColumn integrations={integrations} />
                         
-                        {/* Kolom 2 (Kanan): Sliding ke Bawah. Array-nya kita reverse biar urutannya beda */}
+                        {/* Kolom 2 (Kanan): Sliding ke Bawah. Array-nya reverse biar urutannya beda */}
                         <IntegrationColumn 
                             integrations={integrations.slice().reverse()} 
                             reverse 
